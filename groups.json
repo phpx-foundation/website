@@ -220,6 +220,7 @@
         "external": true,
         "name": "PHP×GVL",
         "region": "Greenville",
+        "timezone": "America/New_York",
         "latitude": 34.851354,
         "longitude": -82.3984882
     },
@@ -227,6 +228,7 @@
         "external": true,
         "name": "PHP×NYC",
         "region": "NYC",
+        "timezone": "America/New_York",
         "latitude": 40.7127281,
         "longitude": -74.0060152
     },
@@ -234,6 +236,7 @@
         "external": true,
         "name": "PHP×LEX",
         "region": "Kentucky",
+        "timezone": "America/New_York",
         "latitude": 38.0464066,
         "longitude": -84.4970393
     },
@@ -241,6 +244,7 @@
         "external": true,
         "name": "PHP×MKE",
         "region": "Milwaukee",
+        "timezone": "America/Chicago",
         "latitude": 43.0386475,
         "longitude": -87.9090751
     },
@@ -248,6 +252,7 @@
         "external": true,
         "name": "PHP×Stoke",
         "region": "Stoke-on-Trent",
+        "timezone": "Europe/London",
         "latitude": 53.0162014,
         "longitude": -2.1812607
     },
@@ -256,7 +261,7 @@
         "name": "PHP×Chattanooga",
         "region": "Chattanooga",
         "description": "A Chattanooga Tennessee PHP meetup for web artisans who want to learn and connect, held over zoom - over lunch, doing PHP/Laravel/Drupal/Anything PHP",
-        "timezone": "America/New York",
+        "timezone": "America/New_York",
         "bsky_url": "https://bsky.app/profile/phpxchattanooga.bsky.social",
         "latitude": 35.0457219,
         "longitude": -85.3094883
