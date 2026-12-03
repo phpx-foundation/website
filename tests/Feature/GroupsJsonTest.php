@@ -22,7 +22,7 @@ class GroupsJsonTest extends TestCase
 		$base_json = $this->baseGroupsJson();
 		
 		foreach ($json as $domain => $config) {
-			$this->assertValidLocation($config);
+			$this->assertValidLocation($domain, $config);
 			
 			$external = data_get($config, 'external', false);
 			$assertion = $external ? $this->assertValidExternalGroup(...) : $this->assertValidGroup(...);
@@ -66,18 +66,18 @@ class GroupsJsonTest extends TestCase
 	 *
 	 * @see https://github.com/phpx-foundation/website/issues/81
 	 */
-	protected function assertValidLocation(array $config): void
+	protected function assertValidLocation(string $domain, array $config): void
 	{
 		$latitude = data_get($config, 'latitude');
 		$longitude = data_get($config, 'longitude');
 		
-		Assert::assertIsFloat($latitude);
-		Assert::assertIsFloat($longitude);
-		Assert::assertGreaterThanOrEqual(-90, $latitude);
-		Assert::assertLessThanOrEqual(90, $latitude);
-		Assert::assertGreaterThanOrEqual(-180, $longitude);
-		Assert::assertLessThanOrEqual(180, $longitude);
-		Assert::assertContains(data_get($config, 'timezone'), DateTimeZone::listIdentifiers());
+		Assert::assertIsFloat($latitude, "[{$domain}] latitude is required: PHP× only lists in-person groups (see issue #81).");
+		Assert::assertIsFloat($longitude, "[{$domain}] longitude is required: PHP× only lists in-person groups (see issue #81).");
+		Assert::assertGreaterThanOrEqual(-90, $latitude, "[{$domain}] latitude must be between -90 and 90.");
+		Assert::assertLessThanOrEqual(90, $latitude, "[{$domain}] latitude must be between -90 and 90.");
+		Assert::assertGreaterThanOrEqual(-180, $longitude, "[{$domain}] longitude must be between -180 and 180.");
+		Assert::assertLessThanOrEqual(180, $longitude, "[{$domain}] longitude must be between -180 and 180.");
+		Assert::assertContains(data_get($config, 'timezone'), DateTimeZone::listIdentifiers(), "[{$domain}] timezone must be a valid identifier, e.g. \"America/New_York\".");
 	}
 	
 	protected function assertValidDomain($value, bool $check_dns): void
