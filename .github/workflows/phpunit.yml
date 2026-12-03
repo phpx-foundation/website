@@ -41,5 +41,12 @@ jobs:
       - name: Install dependencies
         run: composer install
 
+      - name: Fetch base commit for groups.json comparison
+        run: git fetch --no-tags --depth=1 origin "$GROUPS_JSON_BASE_REF" || true
+        env:
+          GROUPS_JSON_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+
       - name: Execute tests
         run: vendor/bin/phpunit
+        env:
+          GROUPS_JSON_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
