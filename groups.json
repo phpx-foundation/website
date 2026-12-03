@@ -374,7 +374,7 @@
         "status": "active",
         "frequency": "quarterly",
         "latitude": 52.4823,
-        "longitude": 1.8900
+        "longitude": -1.8900
     },
     "phpsw.uk": {
         "external": true,
