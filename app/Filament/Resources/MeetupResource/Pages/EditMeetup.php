@@ -6,6 +6,7 @@ use App\Actions\GenerateOpenGraphImage;
 use App\Data\BskyImageData;
 use App\Facades\Bluesky;
 use App\Filament\Resources\MeetupResource;
+use App\Filament\Resources\MeetupResource\Actions\DuplicateAction;
 use App\Models\Meetup;
 use Filament\Actions;
 use Filament\Forms\Components\Checkbox;
@@ -24,6 +25,7 @@ class EditMeetup extends EditRecord
 	protected function getHeaderActions(): array
 	{
 		return [
+			DuplicateAction::make(),
 			Actions\DeleteAction::make(),
 			Actions\Action::make('bsky')->label('Announce on Bluesky')
 				->visible($this->record->group->isBskyConnected())
