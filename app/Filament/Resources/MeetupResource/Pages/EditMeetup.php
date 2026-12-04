@@ -4,6 +4,7 @@ namespace App\Filament\Resources\MeetupResource\Pages;
 
 use App\Actions\GenerateOpenGraphImage;
 use App\Filament\Resources\MeetupResource;
+use App\Filament\Resources\MeetupResource\Actions\DuplicateAction;
 use App\Models\Meetup;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
@@ -16,6 +17,7 @@ class EditMeetup extends EditRecord
 	protected function getHeaderActions(): array
 	{
 		return [
+			DuplicateAction::make(),
 			Actions\DeleteAction::make(),
 			Actions\Action::make('view')
 				->icon('heroicon-o-arrow-top-right-on-square')

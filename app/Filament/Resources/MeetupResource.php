@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Resources\MeetupResource\Actions;
 use App\Filament\Resources\MeetupResource\Pages;
 use App\Filament\Resources\MeetupResource\RelationManagers;
 use App\Models\Group;
@@ -27,7 +28,16 @@ class MeetupResource extends Resource
 	public static function form(Form $form): Form
 	{
 		$group = app(Group::class);
-		$latest_meetup = $group->meetups()->latest()->first();
+		
+		// Looked up on first use rather than when the form is built: "Create & create another"
+		// builds the form before saving and only fills the defaults afterwards, so this sees the
+		// meetup just created. Cached per form build, not with once(), which would outlive it.
+		// Wrapped in an array so a group with no meetups (null) is cached too.
+		$latest_meetup = function() use ($group, &$latest_meetup_cache): ?Meetup {
+			$latest_meetup_cache ??= ['meetup' => $group->latest_meetup()->first()];
+			
+			return $latest_meetup_cache['meetup'];
+		};
 		
 		return $form
 			->schema([
@@ -42,24 +52,24 @@ class MeetupResource extends Resource
 					->columnSpanFull(),
 				Forms\Components\TextInput::make('location')
 					->required()
-					->default(fn() => $latest_meetup?->location)
+					->default(fn() => $latest_meetup()?->location)
 					->maxLength(255),
 				Forms\Components\TextInput::make('capacity')
 					->required()
-					->default(fn() => $latest_meetup?->capacity)
+					->default(fn() => $latest_meetup()?->capacity)
 					->numeric()
 					->minValue(0),
 				Forms\Components\DateTimePicker::make('starts_at')
 					->label('Start')
 					->required()
-					->default(fn() => $latest_meetup?->starts_at->avoidMutation()->setDateFrom(now()->addWeek()))
+					->default(fn() => $latest_meetup()?->datesForNextMeetup()['starts_at'])
 					->timezone(fn(Meetup $meetup) => $meetup->group?->timezone ?? $group->timezone ?? config('app.timezone'))
 					->beforeOrEqual('ends_at')
 					->rules(['required', 'date']),
 				Forms\Components\DateTimePicker::make('ends_at')
 					->label('End')
 					->required()
-					->default(fn() => $latest_meetup?->ends_at->avoidMutation()->setDateFrom(now()->addWeek()))
+					->default(fn() => $latest_meetup()?->datesForNextMeetup()['ends_at'])
 					->timezone(fn(Meetup $meetup) => $meetup->group?->timezone ?? $group->timezone ?? config('app.timezone'))
 					->afterOrEqual('starts_at')
 					->rules(['required', 'date']),
@@ -119,6 +129,7 @@ class MeetupResource extends Resource
 			->filters([])
 			->actions([
 				Tables\Actions\EditAction::make(),
+				Actions\DuplicateTableAction::make(),
 			])
 			->bulkActions([
 				Tables\Actions\BulkActionGroup::make([
