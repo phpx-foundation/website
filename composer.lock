@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "79168c1d667a26c98e661679e9e74107",
+    "content-hash": "854a87dba46d82e017887616a420235b",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -1748,12 +1748,12 @@
             "version": "v6.11.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/firebase/php-jwt.git",
+                "url": "https://github.com/googleapis/php-jwt.git",
                 "reference": "8f718f4dfc9c5d5f0c994cdfd103921b43592712"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firebase/php-jwt/zipball/8f718f4dfc9c5d5f0c994cdfd103921b43592712",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/8f718f4dfc9c5d5f0c994cdfd103921b43592712",
                 "reference": "8f718f4dfc9c5d5f0c994cdfd103921b43592712",
                 "shasum": ""
             },
@@ -5894,12 +5894,12 @@
             "version": "1.0.49",
             "source": {
                 "type": "git",
-                "url": "https://github.com/kawax/atproto-lexicon-contracts.git",
+                "url": "https://github.com/invokable/atproto-lexicon-contracts.git",
                 "reference": "ec68a7985b11a5c6c4c9b9eadaca9ea01e9937de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kawax/atproto-lexicon-contracts/zipball/ec68a7985b11a5c6c4c9b9eadaca9ea01e9937de",
+                "url": "https://api.github.com/repos/invokable/atproto-lexicon-contracts/zipball/ec68a7985b11a5c6c4c9b9eadaca9ea01e9937de",
                 "reference": "ec68a7985b11a5c6c4c9b9eadaca9ea01e9937de",
                 "shasum": ""
             },
@@ -5943,12 +5943,12 @@
             "version": "0.12.9",
             "source": {
                 "type": "git",
-                "url": "https://github.com/kawax/laravel-bluesky.git",
+                "url": "https://github.com/invokable/laravel-bluesky.git",
                 "reference": "6d2df5aedc24ee9314bed50384bda29aec175161"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kawax/laravel-bluesky/zipball/6d2df5aedc24ee9314bed50384bda29aec175161",
+                "url": "https://api.github.com/repos/invokable/laravel-bluesky/zipball/6d2df5aedc24ee9314bed50384bda29aec175161",
                 "reference": "6d2df5aedc24ee9314bed50384bda29aec175161",
                 "shasum": ""
             },
@@ -9245,12 +9245,12 @@
             "version": "v5.6.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/vlucas/phpdotenv.git",
+                "url": "https://github.com/phpdotenv/phpdotenv.git",
                 "reference": "955e7815d677a3eaa7075231212f2110983adecc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vlucas/phpdotenv/zipball/955e7815d677a3eaa7075231212f2110983adecc",
+                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/955e7815d677a3eaa7075231212f2110983adecc",
                 "reference": "955e7815d677a3eaa7075231212f2110983adecc",
                 "shasum": ""
             },
@@ -13555,5 +13555,8 @@
         "php": "^8.2"
     },
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.3"
+    },
     "plugin-api-version": "2.9.0"
 }
