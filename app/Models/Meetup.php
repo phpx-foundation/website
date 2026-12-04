@@ -51,7 +51,7 @@ class Meetup extends Model implements Htmlable
 
 	protected static function booted()
 	{
-		static::saved(function (Meetup $meetup) {
+		static::saved(function(Meetup $meetup) {
 			Cache::forget("group:{$meetup->group_id}:next-meetup");
 			Cache::forget("group:{$meetup->group_id}:upcoming-meetups");
 		});
@@ -158,7 +158,7 @@ class Meetup extends Model implements Htmlable
 
 	protected function openGraphImageFile(): Attribute
 	{
-		return Attribute::get(function () {
+		return Attribute::get(function() {
 			$filename = "og/meetups/{$this->getKey()}.png";
 			$path = "public/{$filename}";
 
@@ -168,7 +168,7 @@ class Meetup extends Model implements Htmlable
 
 	protected function openGraphImageUrl(): Attribute
 	{
-		return Attribute::get(function () {
+		return Attribute::get(function() {
 			if ($this->custom_open_graph_image && Storage::disk('public')->exists($this->custom_open_graph_image)) {
 				return Storage::disk('public')->url($this->custom_open_graph_image);
 			}

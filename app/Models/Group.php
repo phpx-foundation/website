@@ -54,7 +54,7 @@ class Group extends Model
 
 	protected static function booted()
 	{
-		static::saved(function (Group $group) {
+		static::saved(function(Group $group) {
 			Cache::forget('phpx-network');
 			Cache::forget("group:{$group->domain}");
 		});
@@ -108,7 +108,7 @@ class Group extends Model
 		$generator = app(UrlGenerator::class);
 
 		try {
-			$generator->forceRootUrl('https://' . $this->domain);
+			$generator->forceRootUrl('https://'.$this->domain);
 			return $generator->to($path, $parameters, $secure);
 		} finally {
 			$generator->forceRootUrl(null);
@@ -161,12 +161,12 @@ class Group extends Model
 
 	protected function openGraphImageUrl(): Attribute
 	{
-		return Attribute::get(function () {
+		return Attribute::get(function() {
 			if ($this->custom_open_graph_image && Storage::disk('public')->exists($this->custom_open_graph_image)) {
 				return Storage::disk('public')->url($this->custom_open_graph_image);
 			}
 
-			$defaultPath = 'og/' . $this->airport_code->lower()->finish('.png');
+			$defaultPath = 'og/'.$this->airport_code->lower()->finish('.png');
 			if (file_exists(public_path($defaultPath))) {
 				return asset($defaultPath);
 			}
