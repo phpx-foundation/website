@@ -12,7 +12,7 @@ class MeetupSeeder extends Seeder
 	{
 		Group::eachById(function(Group $group) {
 			// One past meetup
-			$startsAt = now()->tz($group->timezone)->subWeek()->hour(18)->minute(0);
+			$startsAt = now()->tz($group->timezone)->subWeek()->setTime(18, 0);
 			Meetup::factory()->for($group)->create([
 				'location' => 'Past Location',
 				'starts_at' => $startsAt,
@@ -20,7 +20,7 @@ class MeetupSeeder extends Seeder
 			]);
 			
 			// One future meetup
-			$startsAt = now()->tz($group->timezone)->addWeek()->hour(18)->minute(0);
+			$startsAt = now()->tz($group->timezone)->addWeek()->setTime(18, 0);
 			Meetup::factory()->for($group)->create([
 				'location' => 'Future Location',
 				'starts_at' => $startsAt,
