@@ -1,6 +1,6 @@
 # PHP×
 
-PHP× is a group of PHP and Laravel meetups around the world. Each group is independently
+[PHP×](https://phpx.world/) is a group of PHP and Laravel meetups around the world. Each group is independently
 organized, but we try to share knowledge and resources how we can.
 
 Our group started in 2024, first with [PHP×NYC](https://phpxnyc.com/) and shortly after
