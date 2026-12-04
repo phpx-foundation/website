@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Stringable;
 use Revolution\Bluesky\Contracts\Factory;
 use Revolution\Bluesky\Facades\Bluesky;
@@ -41,6 +42,7 @@ class Group extends Model
 		'bsky_did',
 		'twitter_url',
 		'meetup_url',
+		'custom_open_graph_image',
 		'latitude',
 		'longitude',
 		'created_at',
@@ -52,7 +54,7 @@ class Group extends Model
 
 	protected static function booted()
 	{
-		static::saved(function(Group $group) {
+		static::saved(function (Group $group) {
 			Cache::forget('phpx-network');
 			Cache::forget("group:{$group->domain}");
 		});
@@ -106,7 +108,7 @@ class Group extends Model
 		$generator = app(UrlGenerator::class);
 
 		try {
-			$generator->forceRootUrl('https://'.$this->domain);
+			$generator->forceRootUrl('https://' . $this->domain);
 			return $generator->to($path, $parameters, $secure);
 		} finally {
 			$generator->forceRootUrl(null);
@@ -159,12 +161,14 @@ class Group extends Model
 
 	protected function openGraphImageUrl(): Attribute
 	{
-		return Attribute::get(function() {
-			$filename = $this->airport_code->lower()->finish('.png');
-			$path = public_path("og/{$filename}");
+		return Attribute::get(function () {
+			if ($this->custom_open_graph_image && Storage::disk('public')->exists($this->custom_open_graph_image)) {
+				return Storage::disk('public')->url($this->custom_open_graph_image);
+			}
 
-			if (file_exists($path)) {
-				return asset("og/{$filename}").'?t='.filemtime($path);
+			$defaultPath = 'og/' . $this->airport_code->lower()->finish('.png');
+			if (file_exists(public_path($defaultPath))) {
+				return asset($defaultPath);
 			}
 
 			return null;
